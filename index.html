@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#12272d">
+<title>Vehicle Offer Filter · Подбор авто</title>
+<link rel="stylesheet" href="style.css">
+<header><nav><strong><svg width="35" height="28" viewBox="0 0 35 28" aria-hidden="true"><path fill="#d2ff55" d="M0 4h8l6 13L22 4h11L17 25h-7z"/></svg>Vehicle Offer Filter</strong><a href="https://github.com/ava0333/vehicle-offer-filter">GitHub ↗</a></nav></header>
+<main>
+<section class="hero">
+<div><small id="source">ДЕМО • ВЫМЫШЛЕННЫЕ ОБЪЯВЛЕНИЯ</small>
+<h1>Подбор авто</h1>
+<button id="importBtn">↑ &nbsp; Открыть CSV</button>
+<button id="pasteBtn" class="ghost">+ &nbsp; Вставить текст</button></div>
+<svg viewBox="0 0 480 200" class="car" aria-hidden="true">
+<defs><pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" stroke="#a3d8cd" opacity=".23"/></pattern>
+<g id="wheel" stroke="#ade1d6" fill="#133238"><circle r="35"/><circle r="26"/><circle r="9"/><path d="M-25 0H25M0-25V25M-18-18L18 18M-18 18L18-18"/></g></defs>
+<path fill="url(#grid)" d="M0 0h480v200H0z"/>
+<g fill="none" stroke="#bce9dd" stroke-linejoin="round" stroke-width="1.6">
+<path d="M9 171H475M27 137l-5-21 7-6 4-31 31-31-9-5Q146 26 230 42Q254 45 320 79Q400 83 437 103L450 122 447 143 414 149Q416 94 369 94T325 150H154Q156 94 110 94T65 148Z"/>
+<path d="M56 77l33-29Q150 37 220 48Q245 50 299 79L170 79Z M176 44l4 35-5 60M185 44l5 35M291 79l7 16-6 44H165M156 105l142-8M218 87h15M145 87h15M34 83h38l-8 9H32M432 101l-46-5 19 14 37 3M162 145H308"/>
+<use href="#wheel" x="110" y="136"/><use href="#wheel" x="370" y="136"/>
+<path stroke="#d2ff55" d="M110 191v-12m260 12v-12m-260 6h260M389 99l41 5M33 87h34"/>
+</g></svg></section>
+<div class="tools"><span id="hint">Файлы обрабатываются в браузере</span><button id="template">Шаблон CSV ↓</button><button id="demo" hidden>Вернуть демо</button></div>
+<section class="panel">
+<div class="bar"><h2>Параметры</h2><button id="reset">Сбросить</button></div>
+<form id="filters">
+<label>Поиск<input type="search" id="query" placeholder="Марка, модель или ID"></label>
+<label>Цена до, ¥<input id="price" type="number" min="1" value="100000" inputmode="numeric" required></label>
+<label>Мощность до, л.с.<input id="power" type="number" min="1" value="160" inputmode="numeric" required></label>
+<label>Период<select id="period"><option value="1">1 месяц</option><option value="2" selected>2 месяца</option><option value="3">3 месяца</option><option value="6">6 месяцев</option><option value="0">Всё время</option></select></label>
+<label>На дату<input type="date" id="day" min="1900-01-01" max="9999-12-31" required></label>
+</form>
+</section>
+<div class="bar result"><h2>Объявления</h2><button id="exportBtn">↓ Скачать CSV</button></div>
+<div class="bar tabs"><div id="tabs"></div><select id="sort" aria-label="Сортировка"><option value="date">Сначала новые</option><option value="price">Сначала дешевле</option><option value="hp">По мощности ↑</option></select></div>
+<div id="message" role="status"></div>
+<div id="list"></div>
+<button id="more" hidden>Показать ещё</button>
+<footer>Проверяйте цифры в исходном объявлении. Фильтр не отличает аванс от полной цены и не рассчитывает таможенные платежи. Избранное хранится до обновления страницы или смены списка.</footer>
+</main>
+<dialog id="modal"><div class="bar"><h2>Вставить текст</h2><button id="close" aria-label="Закрыть">✕</button></div>
+<p>Одно объявление на строку. Укажите дату публикации для всех строк. Новый список заменит текущий вместе с избранным.</p>
+<label>Дата публикации<input id="posted" type="date" required min="1900-01-01" max="9999-12-31"></label>
+<textarea id="raw" placeholder="Mazda CX-5 · 155 л.с. · 98 000 юаней&#10;Geely Coolray · 150 hp · 9.5万元" aria-label="Объявления"></textarea>
+<p id="error" role="alert"></p><button id="apply">Проверить объявления</button></dialog>
+<input type="file" id="file" accept=".csv,text/csv" hidden>
+<script src="filter.js"></script>
+<script src="app.js"></script>
+</html>
